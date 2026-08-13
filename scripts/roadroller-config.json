@@ -1,0 +1,23 @@
+{
+  "allowFreeVars": true,
+  "numAbbreviations": 22,
+  "dynamicModels": 1,
+  "recipLearningRate": 1064,
+  "modelMaxCount": 4,
+  "modelRecipBaseCount": 32,
+  "precision": 16,
+  "sparseSelectors": [
+    0,
+    1,
+    2,
+    3,
+    6,
+    13,
+    21,
+    31,
+    42,
+    113,
+    201,
+    356
+  ]
+}

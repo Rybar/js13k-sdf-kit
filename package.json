@@ -1,0 +1,37 @@
+{
+  "name": "js13k-sdf-kit",
+  "version": "1.0.0",
+  "description": "A 13 kB game kit: canvas engine, raymarched SDF assets, stage runtime, tracker music, and a build pipeline that packs it all under the js13kGames limit",
+  "main": "src/js/game.js",
+  "scripts": {
+    "clean": "rm -rf dist && mkdir dist",
+    "build": "run-s clean build:*",
+    "build:js": "rollup -c scripts/rollup.config.js --environment MINIFY",
+    "build:props": "node scripts/crunch-props.js",
+    "build:roadroller": "roadroller dist/game-rollup.js -Zab22 -Zdy1 -Zlr1064 -Zmc4 -Zmd32 -Zpr16 -S0,1,2,3,6,13,21,31,42,113,201,356 -o dist/game.js",
+    "build:html": "node scripts/inline-html.js | html-minifier-terser -c scripts/htmlmin.json -o dist/index.html",
+    "build:zip": "zip -FS -qjX9 dist/game.zip dist/index.html && advzip -z -4 -i 4000 dist/game.zip && ect -9 -zip dist/game.zip",
+    "build:zipSize": "node scripts/zipSize.js",
+    "start": "npm-run-all -s clean -p dev:*",
+    "dev:js": "rollup -c scripts/rollup.config.js -w --environment DEBUG --output.file dist/game.js",
+    "dev:serve_watch_html_js": "browser-sync 'dist' 'src' --watch --host 0.0.0.0 --https --no-open",
+    "find-roadroller-config": "echo 600 | node scripts/find-best-roadroller.js",
+    "tools": "node tools/server.js",
+    "convert-song": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/convert-song.mjs",
+    "help-shots": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/help-shots.mjs",
+    "sdf-shots": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON tools/sdftool/shots.mjs",
+    "test": "node tests/run.mjs",
+    "test:dist": "node tests/smoke-dist.mjs"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@wwa/rollup-plugin-terser": "^1.1.2",
+    "browser-sync": "^3.0.3",
+    "html-minifier-terser": "^7.2.0",
+    "npm-run-all": "^4.1.5",
+    "roadroller": "^2.1.0",
+    "rollup": "^2.23.0",
+    "terser": "^5.40.0"
+  },
+  "author": "Ryan Malm"
+}

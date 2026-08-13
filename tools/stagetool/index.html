@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>stagetool</title>
+<style>
+  /* CSS baseline adapted from tools/worldtool/index.html */
+  :root { color-scheme: dark; }
+  body { margin: 0; display: flex; height: 100vh; font: 13px/1.4 system-ui, sans-serif;
+         background: #1a1c20; color: #cfd3da; }
+  #left { width: 160px; flex-shrink: 0; padding: 10px; display: flex; flex-direction: column;
+          gap: 6px; border-right: 1px solid #333; overflow-y: auto; }
+  #center { flex: 1; overflow: hidden; display: flex; min-width: 0; }
+  #picker { position: fixed; inset: 0; background: rgba(0,0,0,.6);
+            display: grid; place-items: center; z-index: 9; }
+  #picker-grid { display: flex; flex-wrap: wrap; gap: 10px; align-content: start;
+                 max-width: 70vw; max-height: 70vh; overflow: auto;
+                 background: #1a1c20; border: 1px solid #444; border-radius: 6px;
+                 padding: 14px; }
+  .pick-card { display: flex; flex-direction: column; align-items: center; gap: 4px;
+               padding: 6px; border: 1px solid #333; border-radius: 4px;
+               cursor: pointer; font-size: 11px; color: #8a919d; }
+  .pick-card:hover { border-color: #4af; color: #cfd3da; }
+  .pick-card canvas { image-rendering: pixelated; }
+  #divider { width: 5px; flex-shrink: 0; cursor: col-resize; background: #333; touch-action: none; }
+  #divider:hover { background: #4af; }
+  #right { width: 340px; flex-shrink: 0; padding: 10px; display: flex; flex-direction: column;
+           gap: 8px; overflow-y: auto; }
+  button { background: #2a2e35; color: inherit; border: 1px solid #444; border-radius: 4px;
+           padding: 4px 8px; cursor: pointer; }
+  button:hover { border-color: #4af; }
+  button.active { background: #4af; color: #000; border-color: #4af; }
+  h3 { margin: 6px 0 2px; font-size: 11px; text-transform: uppercase; color: #8a919d; }
+  input[type=number] { width: 56px; background: #2a2e35; color: inherit;
+                       border: 1px solid #444; border-radius: 3px; }
+  input[type=text] { background: #2a2e35; color: inherit; border: 1px solid #444;
+                     border-radius: 3px; padding: 3px 6px; width: 110px; }
+  select { background: #2a2e35; color: inherit; border: 1px solid #444; border-radius: 3px; }
+  #display { image-rendering: pixelated; cursor: crosshair; margin: auto;
+             background: #101216; }
+  #palette { display: flex; flex-wrap: wrap; gap: 4px; max-height: 24vh; overflow: auto;
+             border: 1px solid #333; border-radius: 4px; padding: 4px; align-content: start; }
+  .sprite-card { border: 1px solid #333; border-radius: 3px; padding: 2px; cursor: pointer;
+                 line-height: 0; }
+  .sprite-card:hover { border-color: #4af; }
+  .sprite-card.armed { border-color: #4af; background: #234; }
+  .sprite-card canvas { image-rendering: pixelated; }
+  #sheet-list, #object-kv { width: 100%; font-size: 11px; }
+  #stamp-list { width: 100%; font-size: 11px; max-height: 22vh; overflow-y: auto; }
+  .op-row { display: flex; justify-content: space-between; padding: 2px 6px; cursor: pointer;
+            font-family: monospace; font-size: 11px; white-space: nowrap; }
+  .op-row:hover { background: #2a2e35; }
+  .op-row.selected { background: #234; outline: 1px solid #4af; }
+  .op-row.locked { opacity: .5; cursor: default; }
+  .op-row button { padding: 0 4px; font-size: 10px; }
+  #inspector { display: flex; flex-wrap: wrap; gap: 4px; }
+  #inspector label { display: inline-flex; flex-direction: column; font-size: 10px; color: #8a919d; }
+  #object-kv input[type=text] { width: 90px; }
+  #object-kv input[type=number] { width: 60px; }
+  #status, #stats, #bytes { color: #8a919d; font-family: monospace; font-size: 11px; }
+  .row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .hint { color: #8a919d; font-size: 10px; }
+</style>
+</head>
+<body>
+  <div id="left">
+    <h3>Tools</h3>
+    <div class="row">
+      <button id="tool-select" title="select / move (1)">select</button>
+      <button id="tool-stamp" title="place the armed sprite (2)">stamp</button>
+    </div>
+    <div class="row">
+      <button id="tool-aabb" title="drag out a collision box (3)">aabb</button>
+      <button id="tool-object" title="place a KV-tagged object (4)">object</button>
+    </div>
+    <div class="row">
+      <button id="tool-tile" title="paint collision on a grid, baked to AABBs (5)">tile</button>
+    </div>
+
+    <h3>Armed stamp</h3>
+    <div id="arm-info" class="hint"></div>
+    <div class="row">
+      <label title="parallax rate on both axes: 1 = gameplay plane, &lt;1 far, &gt;1 near">rate
+        <input id="arm-rate" type="number" min="0" max="8" step="0.05"></label>
+    </div>
+    <div class="row">
+      <label title="draw order 0-255; the game splits its player at one of these">depth
+        <input id="arm-depth" type="number" min="0" max="255" step="1"></label>
+    </div>
+    <label title="mirror horizontally (F)"><input id="arm-fx" type="checkbox">flip</label>
+
+    <h3>AABB</h3>
+    <label>type <input id="aabb-type" type="number" min="0" max="255" step="1"></label>
+    <div class="hint">drag a corner handle to resize a selected box</div>
+
+    <h3>Tile</h3>
+    <div class="row">
+      <label>size <select id="tile-size">
+        <option value="4">4</option><option value="8">8</option>
+        <option value="16">16</option><option value="32">32</option>
+      </select></label>
+      <label title="any cell size, not just the presets"><input id="tile-size-custom" type="number" min="1" step="1"></label>
+    </div>
+    <div class="row">
+      <label title="world px of cell (0,0) — wraps into [0, size)">origin x
+        <input id="tile-origin-x" type="number" step="1"></label>
+      <label>origin y <input id="tile-origin-y" type="number" step="1"></label>
+    </div>
+    <label>type <input id="tile-type" type="number" min="0" step="1"></label>
+    <button id="tile-absorb" title="turn grid-aligned AABBs into painted cells">absorb boxes</button>
+    <div id="tile-stats" class="hint"></div>
+    <div class="hint">drag paints · right-click or Ctrl erases · Shift
+      drags a rectangle fill · bakes to AABBs when you release</div>
+
+    <h3>View</h3>
+    <label>zoom <select id="zoom">
+      <option value="0.5">0.5×</option><option value="1">1×</option>
+      <option value="2">2×</option><option value="3">3×</option><option value="4">4×</option>
+    </select></label>
+    <label>snap <select id="snap">
+      <option value="1">off</option><option value="4">4</option>
+      <option value="8">8</option><option value="16">16</option><option value="32">32</option>
+    </select></label>
+    <label title="while placing, snap to the edges/corners of nearby same-rate stamps — tile-map-like placement without a tilemap">
+      <input id="sprite-snap" type="checkbox">sprite snap</label>
+    <div class="row">
+      <label title="lowest depth shown">d0 <input id="d0" type="number" min="0" max="256" step="1"></label>
+      <label title="one past the highest depth shown">d1 <input id="d1" type="number" min="0" max="256" step="1"></label>
+    </div>
+    <label><input id="dim-others" type="checkbox" checked>dim out-of-range</label>
+    <label title="hide everything that isn't on the rate-1 gameplay plane">
+      <input id="plane-only" type="checkbox">gameplay plane only</label>
+    <button id="undo" title="Ctrl+Z">undo</button>
+    <div class="hint">space/middle drag pans · wheel zooms · Alt+click eyedrops
+      a stamp · drag rubber-bands stamps (Shift toggles a click, extends a
+      drag) · Ctrl+C/V copies/pastes the selection · Tab previews the camera</div>
+    <div id="status"></div>
+  </div>
+
+  <div id="center"><canvas id="display"></canvas></div>
+  <div id="divider" title="drag to resize"></div>
+
+  <div id="right">
+    <h3>Stage</h3>
+    <div class="row">
+      <button id="new" title="start a blank stage (confirms if unsaved)">new</button>
+      <input id="name" type="text" spellcheck="false">
+      <button id="save">save</button>
+      <button id="load-btn" title="open a saved stage">load…</button>
+      <!-- hidden selects stay as the programmatic load/add API (picker
+           clicks and the test suites both go through their change events) -->
+      <select id="load-select" style="display:none"></select>
+      <select id="sheet-select" style="display:none"></select>
+      <select id="object-src-select" style="display:none"></select>
+    </div>
+    <div id="bytes"></div>
+    <div id="stats"></div>
+
+    <h3>Sheets</h3>
+    <div class="row">
+      <button id="sheet-add-btn" title="add an SDF sheet (its models bake to sprites at boot)">+ sheet…</button>
+    </div>
+    <div id="sheet-list"></div>
+
+    <h3>Sprites</h3>
+    <input id="palette-search" type="text" spellcheck="false" placeholder="filter by name">
+    <div id="palette"></div>
+
+    <h3>Stamps</h3>
+    <div class="hint">click selects · Shift range-selects · Ctrl/Cmd toggles
+      · 🔒 protects a stamp from click/drag-select on the canvas or here</div>
+    <div id="stamp-list"></div>
+
+    <h3>Selection</h3>
+    <div id="inspector"></div>
+    <div id="object-panel" style="display:none;flex-direction:column;gap:6px">
+      <div class="row">
+        <button id="object-src-btn" title="give this object a sprite">sprite…</button>
+        <button id="object-src-clear" title="back to a logic-only marker">clear</button>
+      </div>
+      <table id="object-kv"><tr><th>key</th><th>value</th><th></th></tr></table>
+      <button id="object-kv-add">+ kv</button>
+    </div>
+  </div>
+
+  <script type="module" src="/stagetool/main.js"></script>
+</body>
+</html>
