@@ -66,11 +66,6 @@ Three steps, all at boot:
 3. `core/sdfsheet.js` bakes the sprites into **one offscreen canvas** and hands
    back a rect table. The game draws sub-rects with `ctx.drawImage`.
 
-There is no indexed framebuffer and no palette image. The palettised look lives
-in the baked pixels, because the quantiser ran when the sprite was baked. That
-is what makes the framebuffer unnecessary — it measured at 26% of the whole
-budget.
-
 The bake **is** the loading screen. It is resumable mid-sprite, so it takes 8 ms
 a frame and the render is identical however you split it.
 
