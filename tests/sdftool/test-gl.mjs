@@ -22,8 +22,6 @@
  * What IS exact is the silhouette: a hit is a threshold on the march, not a
  * rounding of a colour, so a silhouette difference is a bug in the port rather
  * than float dust. That is asserted at zero.
- *
- * See plans/sdf-webgl.md sections 5 and 7.
  */
 import { launch } from '../cdp.mjs';
 import { BASE, sleep } from '../helpers.mjs';

@@ -1,11 +1,13 @@
 /**
  * font.js — the bitmap font, inlined.
  *
- * The same 5x9 glyphs `SpriteFont` blits out of `src/img/palette.webp`, packed
- * into source because it ended up smaller
+ * 5x9 glyphs, packed into source rather than shipped as an image, because a
+ * base64 image is incompressible and this is not. `ctx.fillText` is not a
+ * substitute: it picks whatever font the machine has and lands on different
+ * pixels per machine.
  */
 
-/** Glyph order, unchanged from SpriteFont so both read the same strip. */
+/** Glyph order. It is also the order of the packed strip below. */
 export const FONT_CHARS =
   'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz1234567890'
   + '`~!@#$%^&*-=_+\\|;:\'",./?()[]{}<> ';

@@ -2,10 +2,10 @@
 // and objects, place armed stamps (optionally snapped to nearby stamps'
 // edges), drag out collision boxes, rubber-band/shift-click multi-select
 // for bulk parallax edits, group moves, and Ctrl+C/V copy-paste. The event
-// plumbing (pointer capture on #center, space/middle-drag pan,
-// cursor-anchored wheel zoom) is adapted from tools/worldtool/input.js —
-// but panning here moves the editing CAMERA rather than a scroll offset,
-// because the world is unbounded and only a viewport of it is ever rendered.
+// plumbing is pointer capture on #center, space/middle-drag pan and
+// cursor-anchored wheel zoom. Panning moves the editing CAMERA rather than a
+// scroll offset, because the world is unbounded and only a viewport of it is
+// ever rendered.
 import {
   state, commit, pushUndo, undo, emit, snapTo, addStamp, addAabb, addObject,
   offsetSel, deleteSel, eyedrop, aabbEdgeAt, aabbHandles, objectAt,
@@ -121,8 +121,7 @@ center.addEventListener('pointerdown', e => {
   // selection; plain-clicking one already in the selection keeps the group
   // so it drags as one, otherwise the click replaces the selection. On
   // empty space, the drag rubber-bands a set of stamps — shift extends the
-  // current selection, a plain drag replaces it (same conventions as
-  // drawtool's op list/canvas).
+  // current selection, a plain drag replaces it.
   dragged = false;
   dragHandle = null;
   if (state.sel?.kind === 'aabb') {
@@ -259,7 +258,7 @@ center.addEventListener('pointerup', () => {
       setStatus(`${state.multi.length} stamps selected`);
       emit();
     } else {
-      // stored max edge is EXCLUSIVE (see core/world.js), hence the +1
+      // stored max edge is EXCLUSIVE (see core/stage.js), hence the +1
       commit(() => addAabb(x0, y0, x1 + 1, y1 + 1));
     }
   }

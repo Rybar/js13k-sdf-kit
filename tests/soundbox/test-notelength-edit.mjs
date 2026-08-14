@@ -1,5 +1,4 @@
-// Editing a note's length in the piano roll by dragging its right edge
-// (Milestone 6 of plans/voxby-synth-v2.md).
+// Editing a note's length in the piano roll by dragging its right edge.
 //
 // test-notelen.mjs covers how long a note is *drawn*. This suite covers what
 // dragging that edge *writes*, which is the half that changes the song:

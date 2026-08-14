@@ -1,5 +1,5 @@
-// Milestone 1 of plans/voxby-synth-v2.md: the v2 format, the ADSR envelope,
-// note-off, GATE, the instrument pool and the channel effect strip.
+// The voxby v2 format: the ADSR envelope, note-off, GATE, the instrument pool
+// and the channel effect strip.
 //
 // Pure Node -- no browser, no tools server. Songs are built by hand here,
 // because no editor writes this format yet. That is the point of the

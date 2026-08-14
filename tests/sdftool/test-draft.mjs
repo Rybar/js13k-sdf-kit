@@ -1,8 +1,7 @@
 /**
  * sdftool — the draft preview, and the frame it holds.
  *
- * The preview runs on two rules (tools/sdftool/canvas.js,
- * plans/sdf-preview-draft.md):
+ * The preview runs on two rules (tools/sdftool/canvas.js):
  *
  *   1. WHILE CHANGES ARE STILL ARRIVING, render a draft.
  *   2. NEVER PAINT A PARTIAL FRAME WHEN A FINISHED ONE EXISTS.

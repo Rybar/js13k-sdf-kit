@@ -82,9 +82,9 @@ export function stageBaker(w, pal, sheetW = 512, opts = {}) {
  * — so higher-depth stamps occlude them.
  *
  * THE SCREEN SIZE IS A PARAMETER, not `ctx.canvas`: `canvas` is on the
- * property-crunch allowlist (scripts/crunch-props.js, RetroBuffer owns a
- * field by that name), so reading it off a DOM object here would be renamed
- * with it and come back undefined in the BUILT game while dev worked fine.
+ * property-crunch allowlist (scripts/crunch-props.js), so reading it off a DOM
+ * object here would be renamed with it and come back undefined in the BUILT
+ * game while dev worked fine.
  * Quoting does not save it either — terser's `compress.properties` turns
  * `ctx['canvas']` back into `ctx.canvas` before the mangler ever sees it.
  *

@@ -2,8 +2,7 @@
 /**
  * Minimal proof of the stage system (core/stage.js + tools/stagetool): a
  * moving rect with gravity and box ground collision, a parallaxed
- * background, and an object pickup. Mirrors the role worldtest.js plays for
- * the RetroBuffer world system — not the shipped default; point game.js's
+ * background, and an object pickup. Not the shipped default; point game.js's
  * import here to try it.
  *
  * The art is one SDF sheet (src/js/sheets/props.js), so the whole stage

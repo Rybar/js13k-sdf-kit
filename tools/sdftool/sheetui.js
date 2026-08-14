@@ -40,8 +40,8 @@ let one = null, oneGpu = false;
 /**
  * The last COMPLETED bake, held while the next one runs.
  *
- * The model preview's second rule, applied here (plans/sdf-preview-draft.md
- * section 5): never show a half-finished picture when a finished one exists.
+ * The model preview's second rule, applied here: never show a half-finished
+ * picture when a finished one exists.
  * Scrubbing a sprite dial rebakes the whole sheet, which is a few hundred
  * milliseconds, and blitting it mid-bake made the sheet flicker and repopulate
  * sprite by sprite.
@@ -66,7 +66,7 @@ export let viewport = null;
  * IT IS PASSED INTO `sheetBaker` RATHER THAN REPLACING IT. The packing, the
  * order sprites finish in and the rect table are the GAME's code either way —
  * which is the promise this tab has always made — and only the pixels inside
- * each rect come from somewhere else. See plans/sdf-webgl.md section 3.1.
+ * each rect come from somewhere else.
  */
 function renderFactory() {
   // Asked per bake, not once: `available()` also reports a context that has
@@ -148,13 +148,12 @@ export function tick(budget = 8) {
   return true;
 }
 
-// Test hooks (tests/README.md's `window.drawtool` convention): the rect table
+// Test hooks (tests/README.md's `window.sdftool` convention): the rect table
 // the bake produced, whether it has finished, and a fingerprint of the pixels.
 export const rects = () => (baker ? [...baker.rects] : []);
 export const done = () => !!baker && baker.done();
 
-/** FNV-1a over the baked RGBA — the same fingerprint the noodletool's sheet
- * suite uses, so "identical bake" means the same thing in both tools. */
+/** FNV-1a over the baked RGBA, so a suite can assert "identical bake". */
 export function hash() {
   if (!baker) return '';
   const c = baker.canvas.getContext('2d');

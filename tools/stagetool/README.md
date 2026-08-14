@@ -8,26 +8,12 @@ Dev-only: nothing under `tools/` ships. The game imports
 `eachObject`/`kvOf`, tree-shaken away entirely when unused) plus the stage
 data files in `src/js/stages/`.
 
-## Stage or world?
+## What a stage holds
 
-`tools/worldtool/` is the same document on the **RetroBuffer** stack: atlases
-baked to RAM pages, blits through an indexed buffer. This is the same document
-on the **canvas** stack, which is what `plans/sdf-assets.md` made the default.
-Neither runtime imports the other, so a game pays only for the one it uses.
-
-Two of the worldtool's source kinds do not survive the host change, and their
-absence is the point:
-
-- **Raw-drawing stamps are gone.** A drawing is a `drawShape` replay into an
-  indexed buffer; a canvas has no equivalent. The reason they existed — a
-  backdrop too big for a RAM page — went away with the pages, so a backdrop is
-  now just a big sprite.
-- **The source cap is gone.** 8 atlases was 10 RAM pages minus the palette
-  page. A canvas has no page budget, so load as many sheets as you like.
-
-Everything else carries over unchanged: stamps are stride 7 sorted by depth,
-AABBs are stride 5 with exclusive maxima, objects are the same KV-tagged
-points.
+Stamps are stride 7 and sorted by depth, AABBs are stride 5 with exclusive
+maxima, and objects are KV-tagged points. Every visual source is an SDF sheet.
+There is no page budget and no source cap, so load as many sheets as you like,
+and a backdrop is just a big sprite.
 
 ## Run
 
@@ -47,8 +33,8 @@ npm test -- stagetool  # four suites (runtime, editor, canvas host, tiles)
 - **A bake is raymarching, not a blit.** That shapes the editor more than
   anything else here. Two consequences:
   - **A sheet bakes once, cached by its name**, and the cache outlives the
-    viewport, the camera and the document. The worldtool could rebake an atlas
-    page on every zoom step; this one must not.
+    viewport, the camera and the document. Rebaking on every zoom step would
+    be unusable here, however affordable it is for a blit.
   - **The rect table exists before any pixel does.** `sheetBaker` shelf-packs
     in its constructor, so sizes, hit-testing, the sprite palette and the whole
     stamp list are correct on the first frame, with only the picture still
@@ -123,9 +109,8 @@ npm test -- stagetool  # four suites (runtime, editor, canvas host, tiles)
   boxes"** rasterizes every AABB whose edges land exactly on the grid into
   cells and re-bakes, so a hand-tiled area can join the grid. Size/origin
   persist per stage in localStorage, and a stage that has used the layer
-  before auto-absorbs on load. See `plans/worldtool-tilemap.md` for the
-  AABBs-vs-tilemap byte measurement behind "bake to AABBs, not a runtime
-  tilemap".
+  before auto-absorbs on load. Meshed AABBs measured smaller than a runtime
+  tilemap, which is why the grid never reaches the file.
 - **Object tool**: click to place a marker; the panel gives it a sprite
   ("sprite…" then a palette click; "clear" reverts to a marker) and a KV table.
 - **View**: pan with space/middle-drag or arrow keys, wheel-zoom anchored on
@@ -165,15 +150,15 @@ export default [S,[0,8,0,200,1,100,0, 0,9,330,170,1,150,0],
   box is indistinguishable from a hand-drawn one once saved.
 - `[3]` — **objects**, omitted when empty. Variable stride:
   `[x, y, k, i, fx, n, k0, v0, ...]` per object. Keys are emitted quoted and
-  read with bracket access, per the CLAUDE.md rule about runtime-string keys
-  vs. static property access surviving mangling differently.
+  read with bracket access, because a runtime-string key and a static property
+  access survive mangling differently (see the build notes in the root README).
 
 **No rects, no layout, no palette.** A stage stores which sprite, not what it
-looks like — the sheet owns the ids and the bakers pack from the sizes at
+looks like — the sheet owns the ids and the baker packs from the sizes at
 boot. That is why the same file is readable by any host that can bake the
 sheet.
 
-The codegen lives in `tools/drawtool/server.js` (`saveStage`) and is mirrored
+The codegen lives in `tools/server.js` (`saveStage`) and is mirrored
 byte-for-byte by `fileText()` in `tools/stagetool/state.js` — keep both in
 sync (pinned by byte-equality checks in `tests/stagetool/test-stage-basics.mjs`
 and `test-stage-tiles.mjs`).
@@ -199,14 +184,13 @@ if (hit >= 0) py = stage[2][hit + 2] - ph;          // stand on the box's y0
 ```
 
 **The screen size is a parameter, not `ctx.canvas`.** `canvas` is on the
-property-crunch allowlist (`scripts/crunch-props.js`, RetroBuffer owns a field
-by that name), so reading it off a DOM object inside `drawStage` is renamed
+property-crunch allowlist (`scripts/crunch-props.js`), so reading it off a DOM
+object inside `drawStage` is renamed
 along with it and comes back `undefined` in the BUILT game while dev works
 fine. Quoting does not save it either — terser's `compress.properties` turns
 `ctx['canvas']` back into `ctx.canvas` before the mangler sees it. This cost a
 build to find; do not put it back.
 
 `src/js/games/stagetest.js` is a minimal proof game (a moving rect with
-gravity, box ground collision, a parallaxed background, and an object pickup)
-— the role `worldtest.js` plays for the world system. To run it, point the
-import in `src/js/game.js` at `'./games/stagetest.js'`.
+gravity, box ground collision, a parallaxed background, and an object pickup).
+To run it, point the import in `src/js/game.js` at `'./games/stagetest.js'`.

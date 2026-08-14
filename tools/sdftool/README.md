@@ -6,9 +6,9 @@ under `tools/` ships. The game imports `src/js/core/sdf.js` plus the model
 files in `src/js/models/`.
 
 The point is asset cost. A crate is **30 numbers**, a creature is 80, and an
-eight-direction facing set is one model rendered at eight angles. See
-`plans/sdf-assets.md` for why this rather than a rasteriser, with the
-measurements.
+eight-direction facing set is one model rendered at eight angles. Why this
+rather than a rasteriser: ambient occlusion is four extra field evaluations
+here, and it is the single biggest reason a render reads as pre-rendered.
 
 ## Run
 
@@ -292,12 +292,12 @@ range; `look.mjs light` shows a warm key, a cool fill and a rim.
   camera is orthographic, so that mapping is exact and the round trip is
   lossless — drag 40 px right and 40 px back and the numbers return.
 - **Drag the background, or shift-drag**, to orbit. Orbit measures the *hand*
-  (a full turn per 400 px of screen travel, matching the noodletool) while a
+  (a full turn per 400 px of screen travel) while a
   part drag measures the *canvas*, because the part has to stay under the
   pointer. They differ on purpose.
 - **Both orbit axes push the near face**: you have hold of the side facing
-  you, and it goes where your hand goes — the same rule the noodletool's orbit
-  states. The directions were measured against the projection, not guessed: in
+  you, and it goes where your hand goes. The directions were measured against
+  the projection, not guessed: in
   `sdf.js`'s basis a positive yaw carries the far side left and a positive
   pitch carries it *up*, so rightward is `+yaw` and downward is `+pitch`.
   Pitch used to be negated, which made the vertical axis the inverse of the
@@ -460,7 +460,7 @@ nothing after minification.
 A **scatter header** is not a shape. Its thirteen numbers are
 `[256, seed, count, sx, sy, sz, srot, sa, sb, sc, sround, sblend, smat]`, and
 the row after it is the template it copies. A negative `count` is the ellipsoid
-distribution — the sign convention the drawtool's own scatter op uses.
+distribution.
 
 What the server refuses on save: a stride that is not 13, a kind it cannot
 dispatch, and a material index with no material. Of a scatter: a header with no
@@ -498,10 +498,10 @@ export default [
   hazy, flat-lit thing on the parallax layer behind it. The light *directions*
   are deliberately model-level: a facing set that turned its light per sprite
   would light the same character from a different side in every frame.
-- **A `0` is a tombstone.** The index IS the sprite id and ids are permanent
-  (the atlastool's contract): deleting empties the slot rather than shifting
-  everything after it, so a game holding sprite 17 keeps meaning it.
-- **The layout is not in the file.** Both bakers shelf-pack from the sizes at
+- **A `0` is a tombstone.** The index IS the sprite id and ids are permanent:
+  deleting empties the slot rather than shifting everything after it, so a game
+  holding sprite 17 keeps meaning it.
+- **The layout is not in the file.** The baker shelf-packs from the sizes at
   boot, so there is no x/y to author or keep in sync — nothing outside the game
   needs to know where sprite 7 landed. `width` in the panel is only what the
   game will pass to `sheetBaker`; changing it repacks and changes no ids.
@@ -548,8 +548,6 @@ const baker = sheetBaker(SHEET, pal);               // step it from the loading 
 A fitted sprite's rect carries its own size, so draw from the rect table rather
 than from a constant — the sizes in a fitted set are not all equal.
 
-`src/js/core/sdfbake.js` is the same thing for a RetroBuffer RAM page.
-
 The preview bakes through **that exact `sheetBaker`**, not a copy of it, so the
 packing, the order and the pixels are the game's. Click a sprite in the sheet
 to select it. Loading a sheet re-imports its models, and so does switching back
@@ -582,7 +580,8 @@ export const rig = {groups: [
 - `[model, view, w, h]` is the sheet-row prefix, unchanged, so `fit`, the view
   merge and the bake all mean what they already mean.
 - `frames` is the sprite count. `fps` and `mode` are for the game to read
-  (`0` loop, `1` pingpong, `2` once — `core/Animation.js`'s numbering).
+  (`0` loop, `1` pingpong, `2` once). `docs/sdf.md` has the one line each
+  mode costs.
 - A channel is `[target, one value per frame]`. A **number** target is
   `part * 13 + column`; a **string** target is a view dial by name. **A
   spinning coin is a `yaw` channel**, not six posed models.

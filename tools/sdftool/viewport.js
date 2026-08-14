@@ -111,8 +111,8 @@ export function createViewport(host, layers, srcSize, onPlace) {
     zoomAt(e.deltaY < 0 ? 1 : -1, e.clientX, e.clientY);
   }, { passive: false });
 
-  // Middle-drag, or space and drag — the same pan gesture the scenetool,
-  // worldtool and stagetool use, so the editors feel alike. Capture, because
+  // Middle-drag, or space and drag — the same pan gesture the stagetool uses,
+  // so the editors feel alike. Capture, because
   // both pictures already own their pointerdown for editing and this must win
   // before the model's own drag-a-part gesture reads the event.
   host.addEventListener('pointerdown', e => {

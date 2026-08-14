@@ -9,5 +9,5 @@ export default [crate, {}, 40, 40, 6, 10, 0, [
 ]];
 
 /** The editor's copy: a NAMED export, so a game that imports the default
- * only never pays for it. Verified at 0 B (plans/sdf-anim.md section 13). */
+ * only never pays for it. Verified at 0 B. */
 export const rig = {groups: []};

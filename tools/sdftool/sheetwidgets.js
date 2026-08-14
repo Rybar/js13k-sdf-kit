@@ -266,8 +266,8 @@ function initGestures() {
       return;
     }
     // Orbiting is a CAMERA control, so it measures the hand — a full turn per
-    // 400 px — rather than the canvas. The same rate the model tab and the
-    // noodletool use, so the three feel alike. Both axes push the near face.
+    // 400 px — rather than the canvas. The same rate the model tab uses, so
+    // the two feel alike. Both axes push the near face.
     setDials(fr.id, {
       yaw: round(from.yaw + (e.clientX - from.x) * 0.0025),
       pitch: round(from.pitch + (e.clientY - from.y) * 0.0025),

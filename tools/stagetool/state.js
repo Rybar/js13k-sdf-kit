@@ -7,20 +7,12 @@
 //   aabbs   — flat stride 5 [type, x0, y0, x1, y1], x1/y1 exclusive
 //   objects — variable [x, y, k, i, fx, n, k0, v0, ...]
 //
-// Adapted from tools/worldtool/state.js, which is the same document over the
-// RetroBuffer stack. Two differences come straight from the host:
-//
-//   - EVERY SOURCE IS AN SDF SHEET. The worldtool's raw-drawing source (k =
-//     -1) was a drawShape replay into an indexed buffer, which a canvas has
-//     no equivalent for; the reason it existed — a backdrop too big for a RAM
-//     page — went away with the pages.
-//   - THERE IS NO SOURCE CAP. 8 atlases was 10 RAM pages minus the palette
-//     page. A canvas has no page budget.
+// EVERY SOURCE IS AN SDF SHEET, and there is no source cap: a canvas has no
+// page budget, so a backdrop is just a big sprite.
 //
 // Structured here, flat there: the editor keeps objects with named fields and
-// flattens on encode, the same split tools/worldtool/state.js and
-// tools/scenetool/state.js use (onChange/emit pub-sub, JSON undo stack,
-// fileText() mirroring the server's codegen byte for byte).
+// flattens on encode (onChange/emit pub-sub, JSON undo stack, fileText()
+// mirroring the server's codegen byte for byte).
 //
 // The tile layer (state.tiles) is a fourth, EDITOR-ONLY structure: an
 // authoring grid that bakes down into ordinary AABBs (see bakeTiles below,
@@ -159,7 +151,7 @@ export function objectAt(wx, wy) {
 /**
  * Topmost AABB whose EDGE passes within `slop` px of world (x, y) — the
  * interior belongs to stamps, so a room-sized collision box doesn't swallow
- * every click (same rule as the worldtool's).
+ * every click.
  */
 export function aabbEdgeAt(x, y, slop = 3) {
   for (let i = state.aabbs.length - 1; i >= 0; i--) {
@@ -332,7 +324,7 @@ export function decode(w, sheetNames) {
 }
 
 /** Mirrors the server's generated stage file (saveStage in
- * tools/drawtool/server.js) so the byte counter is honest; keep in sync. */
+ * tools/server.js) so the byte counter is honest; keep in sync. */
 export function fileText() {
   const lit = v => typeof v === 'string' ? JSON.stringify(v) : v;
   const objects = flatObjects();
@@ -542,7 +534,7 @@ export function stats() {
   };
 }
 
-// --- undo --- (JSON snapshots of the document, cap 100, same as worldtool's)
+// --- undo --- (JSON snapshots of the document, cap 100)
 let undoStack = [];
 
 export function pushUndo() {

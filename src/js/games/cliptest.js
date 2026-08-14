@@ -9,8 +9,7 @@
  *
  * Arrow keys walk. The clip is baked at `yaw: 0.25`, which faces LEFT, so
  * walking right is the flipped one — `ctx.scale(-1, 1)` rather than a second
- * baked facing set, because the clip is frames only (plans/sdf-anim.md
- * section 15).
+ * baked facing set, because the clip is frames only.
  */
 import { sheetBaker } from '../core/sdfsheet.js';
 import { clipSheet } from '../core/sdfanim.js';

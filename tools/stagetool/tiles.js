@@ -1,7 +1,7 @@
 // Collision-tile meshing: turns a painted cell grid into as few AABBs as
-// possible. Greedy row-run expansion, per plans/worldtool-tilemap.md's
-// measurement (ties largest-rectangle carving on sparse layouts, wins by
-// 11% of the box count on a dense one, for about half the code). Pure — no
+// possible. Greedy row-run expansion, which was measured against
+// largest-rectangle carving: it ties on sparse layouts, wins by 11% of the box
+// count on a dense one, and is about half the code. Pure — no
 // DOM — so a test can import it directly.
 import { cellRect } from './state.js';
 

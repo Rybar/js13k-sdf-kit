@@ -7,7 +7,7 @@
  * the thing the Node suites test. This exists because the TOOL has a speed
  * problem the game does not: one 320x320 preview frame is 350 ms on the CPU,
  * and the model tab carries a whole draft-resolution machine built only to hide
- * that. See plans/sdf-webgl.md for the measurements and the decision.
+ * that.
  *
  * IT PRESENTS THE SDF INTERFACE — `setSize`, `begin`, `step`, `done`,
  * `toRGBA`, `col`, `zb`, `px`, `m` — so the preview and the sheet baker can

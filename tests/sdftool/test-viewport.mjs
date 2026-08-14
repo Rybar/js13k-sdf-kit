@@ -53,9 +53,9 @@ try {
   check('and it is inside the pane', a.dw <= a.hw && a.dh <= a.hh);
   check('the overlay covers the pane, not the picture', a.ow === a.hw && a.oh === a.hh);
 
-  // The want in plans/sdf-tool-todo.md, in one check: the picture fills the
-  // available area WHATEVER resolution is selected, rather than sitting in a
-  // fixed 480px box that means 3x at 160 and 2x at 240.
+  // The whole want, in one check: the picture fills the available area
+  // WHATEVER resolution is selected, rather than sitting in a fixed 480px box
+  // that means 3x at 160 and 2x at 240.
   for (const size of ['96', '240', '160']) {
     await p.evaluate(`{ const s = document.getElementById('size');
       s.value = '${size}'; s.dispatchEvent(new Event('change')); 'ok' }`);

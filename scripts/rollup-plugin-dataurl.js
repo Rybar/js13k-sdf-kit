@@ -3,7 +3,7 @@
  * and replace the PNG file indicated by its content
  * as a base64 encoded dataurl
  *
- * e.g. const charset = 'DATAURL:src/img/charset.png';
+ * e.g. const charset = 'DATAURL:src/assets/charset.png';
  * becomes
  * const charset = 'data:image/png;base64,123456badc0ffee...';
  */

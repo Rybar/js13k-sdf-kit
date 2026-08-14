@@ -5,9 +5,9 @@
 //
 //   node scripts/help-shots.mjs          (or: npm run help-shots)
 //
-// Boots its own drawtool server (which serves /soundbox/, see
-// tools/drawtool/server.js) on HELP_SHOTS_PORT, default 8790 so a dev server on
-// 8787 and the test runner on 8788 can both stay up, drives the real editor
+// Boots its own tools server (which serves /soundbox/, see tools/server.js) on
+// HELP_SHOTS_PORT, default 8790 so a dev server on 8787 and the test runner on
+// 8788 can both stay up, drives the real editor
 // through headless Chrome with the same tests/cdp.mjs driver the suites use,
 // and writes one PNG per figure. Needs `google-chrome` on PATH (or $CHROME),
 // same as `npm test`.
@@ -28,14 +28,14 @@ const OUT = ROOT + 'tools/soundbox/help/';
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
-const server = spawn('node', [ROOT + 'tools/drawtool/server.js'], {
+const server = spawn('node', [ROOT + 'tools/server.js'], {
   env: { ...process.env, PORT: String(PORT) },
   stdio: 'ignore',
 });
 let up = false;
 for (let i = 0; i < 50 && !up; i++) {
   await sleep(100);
-  try { up = (await fetch(`${BASE}/api/drawings`)).ok; } catch {}
+  try { up = (await fetch(`${BASE}/api/models`)).ok; } catch {}
 }
 if (!up) {
   server.kill();

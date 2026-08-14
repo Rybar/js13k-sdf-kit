@@ -6,8 +6,7 @@
  * that model's default. So eight facings of a character are eight slots
  * holding one number each, and editing the model updates all eight.
  *
- * SPRITE IDS ARE PERMANENT, the atlastool's contract (tools/atlastool/state.js)
- * and the noodletool's. The slot's index IS its id; deleting leaves a
+ * SPRITE IDS ARE PERMANENT. The slot's index IS its id; deleting leaves a
  * tombstone — a `null` here, a `0` in the file — which renders nothing and
  * emits a zero rect, so a game referencing sprite 17 keeps meaning what it
  * meant.
@@ -222,7 +221,7 @@ export const bakeSheet = () =>
 
 const num = v => (Number.isInteger(v) ? v : +(+v).toFixed(4));
 
-/** Mirrors the server's generated file (saveSheet in tools/drawtool/server.js)
+/** Mirrors the server's generated file (saveSheet in tools/server.js)
  * so the byte counter is honest; keep the two in sync. */
 export function fileText() {
   const used = [...new Set(sheet.slots.filter(Boolean).map(s => s.model))].sort();

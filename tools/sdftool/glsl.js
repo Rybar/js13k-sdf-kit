@@ -12,7 +12,7 @@
  * The split is also the cheap one. The march calls `map()` about forty times
  * per pixel; the quantiser touches each pixel once and calls nothing. Moving
  * the first and keeping the second gets nearly all of the speed and none of the
- * risk. See plans/sdf-webgl.md section 3.
+ * risk.
  *
  * KEEP THIS IN STEP WITH src/js/core/sdf.js. It is a second copy of the field
  * maths, and the thing that stops the two drifting is tests/sdftool/test-gl.mjs,
@@ -32,7 +32,7 @@
 export const TEXELS = 6;
 
 /** The loop bound. Matches the server's own expansion cap; keep the two in
- * step (tools/drawtool/server.js refuses a model that expands past 256). */
+ * step (tools/server.js refuses a model that expands past 256). */
 export const MAX_PARTS = 256;
 
 /** How many materials the shader carries. A model with more falls back to the

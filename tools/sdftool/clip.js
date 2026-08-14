@@ -5,8 +5,7 @@
  * model's parts array — `part * 13 + column`, the same arithmetic the runtime
  * reads — or the NAME of a view dial. Its values are one per frame, with no
  * keys and no interpolation: the tool samples whatever curve you author and
- * writes the samples, so easing costs the game nothing (plans/sdf-anim.md
- * section 3).
+ * writes the samples, so easing costs the game nothing.
  *
  * A CLIP IS A SHEET ROW PLUS TIME. `[model, view, w, h]` means exactly what it
  * means in a sheet, which is why `fit`, the view merge and the bake all carry
@@ -30,7 +29,7 @@ import { STRIDE, COL, SCATTER, MIRROR } from './state.js';
 import { axisMatrix, transformGroup, translateGroup, centroid } from './rig.js';
 import { frameFor, projectedBounds } from './fit.js';
 
-/** How the game plays the frames. The numbering is core/Animation.js's. */
+/** How the game plays the frames. Saved as `mode`, 0..2. */
 export const MODES = ['loop', 'pingpong', 'once'];
 
 /** Onion skin: what is drawn behind the frame under the playhead. */
@@ -49,7 +48,7 @@ export const clip = {
   mode: 0,
   channels: [],              // { target: number | string, values: number[] }
   // The rig: groups with pivots. Saved as a NAMED export, which the game never
-  // imports, so it costs the zip nothing (plans/sdf-anim.md section 13).
+  // imports, so it costs the zip nothing.
   groups: [],                // { name, pivot: [x, y, z], parts: number[] }
   // --- editor only, never saved -------------------------------------------
   frame: 0,                  // the playhead
@@ -382,7 +381,7 @@ function label(t) {
   return `  // part ${(t - col) / STRIDE}, col ${col} (${COLNAME[col]})`;
 }
 
-/** Mirrors the server's generated file (saveClip in tools/drawtool/server.js)
+/** Mirrors the server's generated file (saveClip in tools/server.js)
  * so the byte counter is honest; keep the two in sync. */
 export function fileText() {
   const rows = clip.channels.map(ch =>
@@ -397,7 +396,7 @@ export function fileText() {
     + '/** The editor\'s copy: the groups and their pivots, which resolved into the\n'
     + ' * numbers above and are kept only so they can be grabbed again. A NAMED\n'
     + ' * export, so a game that imports the default only never pays for it —\n'
-    + ' * verified at 0 B (plans/sdf-anim.md section 13). */\n'
+    + ' * verified at 0 B. */\n'
     + `export const rig = {groups: [\n${clip.groups.map(g =>
       `  {name: '${g.name}', pivot: [${g.pivot.map(num).join(', ')}], `
       + `parts: [${g.parts.join(', ')}]},`).join('\n')}\n]};\n`;

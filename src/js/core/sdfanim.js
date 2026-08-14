@@ -4,14 +4,14 @@
  * A clip is one model, a frame count, and a dense table of numbers: one value
  * per animated field per frame. This module copies the model once per frame,
  * writes that frame's numbers into the copy, and hands back rows that
- * `sheetBaker` (or `sdfbake`) already knows how to bake. Nothing downstream
+ * `sheetBaker` already knows how to bake. Nothing downstream
  * learns that animation exists — a frame is an ordinary sprite id.
  *
  * WHY THE TABLE IS DENSE AND NOT KEYFRAMED. A clip is 6 to 12 frames, so keys
  * and per-frame values cost about the same in numbers. Dense wins twice: the
  * run time copies instead of interpolating, and the editor is free to ease,
  * smooth or hold, because it samples the curve at save time. Easing costs zero
- * bytes here (plans/sdf-anim.md section 3).
+ * bytes here.
  *
  * THE FORMAT, `src/js/clips/<name>.js`:
  *
@@ -22,8 +22,8 @@
  *   w h       the size every frame bakes at — one size for the whole clip, or
  *             the art shifts under itself as it plays
  *   frames    how many sprites the clip becomes
- *   fps mode  for the game. mode 0 loop, 1 pingpong, 2 once — core/Animation.js
- *             numbering. Neither is read here.
+ *   fps mode  for the game. mode 0 loop, 1 pingpong, 2 once. Neither is read
+ *             here — see docs/sdf.md for the one line each mode costs.
  *   channels  one row per animated field: [target, v0, v1, ... v(frames-1)]
  *             A NUMBER target is an index into the flat parts array,
  *             `part * 13 + column`. A STRING target is a view dial by name, so

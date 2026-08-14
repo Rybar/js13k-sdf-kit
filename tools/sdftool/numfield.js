@@ -2,7 +2,7 @@
  * The number field the whole tool shares: SCRUB IT, OR TYPE IN IT.
  *
  * Drag sideways to change it by `step` per pixel, Shift ×10, Alt ÷10 — the
- * noodletool's modifiers, so the editors agree in the hand. Shaping a model is
+ * same modifiers in every editor here. Shaping a model is
  * feeling out proportions, and typing 0.42 into a box to find out what 0.42
  * looks like is not that.
  *

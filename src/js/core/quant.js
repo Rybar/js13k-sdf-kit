@@ -166,7 +166,7 @@ export function buildShadeRamp(pal, n, lo, hi, rampSize) {
 //==============================================================================
 // DITHER
 //==============================================================================
-// 4x4 Bayer, pre-centred to -0.5..+0.5 and in the same order RetroBuffer uses.
+// 4x4 Bayer, pre-centred to -0.5..+0.5.
 // Added to the requested colour before the lookup, so a value sitting between
 // two palette entries lands on one or the other in a fixed spatial pattern
 // instead of banding.

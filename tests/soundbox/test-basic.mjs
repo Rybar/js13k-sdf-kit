@@ -1,9 +1,9 @@
 // Voxby basics: the /soundbox dev-server routing, the songToJS() export format
 // (`export default {...}`, not `var song = {...}`), the manual, and the file/
 // transport bar — window.soundbox hook, New/Open/Export JS/Export WAV, the
-// render-progress dialog. Driven the same way the other tool suites drive
-// tools/scenetool/main.js: real clicks against real ids, plus the window.soundbox
-// hook for setup and assertions. The download is intercepted at
+// render-progress dialog. Driven the way every other suite here drives its
+// tool: real clicks against real ids, plus the window.soundbox hook for setup
+// and assertions. The download is intercepted at
 // URL.createObjectURL rather than triggering a real browser download.
 import { launch } from '../cdp.mjs';
 import { BASE } from '../helpers.mjs';

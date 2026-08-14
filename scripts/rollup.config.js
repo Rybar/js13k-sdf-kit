@@ -6,7 +6,8 @@ const { DEBUG = false, MINIFY = false, ENTRY = './src/js/game.js' } = process.en
 export default {
   // bundle all imported modules together, discarding unused code.
   // ENTRY overrides the entry point, so an alternative boot path can be built
-  // and measured without editing this file: ENTRY=./src/js/game-retro.js npm run build
+  // and measured without editing this file:
+  //   ENTRY=./src/js/games/cliptest.js npm run build
   input: ENTRY,
     onwarn(warning, warn) {
       // suppress eval warnings

@@ -143,9 +143,8 @@ function scatterInspector(box, i) {
   seed.append(die);
   box.append(seed);
 
-  // The count's SIGN is the distribution, which is the drawtool's own
-  // convention (op 5) — so the panel offers the two as two controls and keeps
-  // them in one number.
+  // The count's SIGN is the distribution — so the panel offers the two as two
+  // controls and keeps them in one number.
   box.append(numRow('count', Math.abs(get(i, 2)), 1, v => {
     const n = Math.max(1, Math.min(64, Math.round(v)));
     set(i, 2, get(i, 2) < 0 ? -n : n);
@@ -282,8 +281,7 @@ function rebuildInspector() {
   for (const [k, label] of [['x', 'x'], ['y', 'y'], ['z', 'z']]) {
     box.append(numRow(label, get(i, COL[k]), 0.01, v => { set(i, COL[k], v); canvas.restart(); }));
   }
-  // Rotation is in TURNS, so thousandths are the useful step — the same
-  // reasoning as the noodletool's orbit.
+  // Rotation is in TURNS, so thousandths are the useful step.
   for (const k of ['rx', 'ry', 'rz']) {
     box.append(numRow(k, get(i, COL[k]), 0.005,
       v => { set(i, COL[k], v); canvas.restart(); }));
@@ -315,8 +313,7 @@ function rebuildInspector() {
  * CLICK ASSIGNS. Painting the selected part is the thing you do constantly;
  * changing what a colour IS is the thing you do once. So a plain click puts
  * this material on the selected part, and editing the colour is the
- * double-click — the same gesture the noodletool uses to pick a colour, so the
- * two editors agree.
+ * double-click.
  */
 /** Outline whichever swatch the selected part is using — no DOM churn, so it
  * is safe to call between the two halves of a double-click. */
@@ -384,7 +381,7 @@ function rebuildView() {
       v => { state.view.exposure = v; canvas.restart(); }),
     // Both default to off, and both are measured: an outline past 1 step
     // fringes on the dither, and a shadow costs 45% more time for something
-    // occlusion already implies at sprite sizes. See plans/sdf-assets.md M2.
+    // occlusion already implies at sprite sizes.
     numRow('outline', state.view.outline ?? 0, 1,
       v => { state.view.outline = Math.max(0, Math.round(v)); canvas.restart(); }),
     numRow('shadow', state.view.shadow ?? 0, 1,

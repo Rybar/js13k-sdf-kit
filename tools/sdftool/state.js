@@ -508,7 +508,7 @@ export function deleteMat(ix) {
 
 // --- file --------------------------------------------------------------------
 
-/** Mirrors the server's generated file (saveModel in tools/drawtool/server.js)
+/** Mirrors the server's generated file (saveModel in tools/server.js)
  * so the byte counter is honest; keep the two in sync. */
 export function fileText() {
   const rows = [];

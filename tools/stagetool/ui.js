@@ -1,7 +1,6 @@
 // Panels: the sheet source list, the sprite palette, the selection
 // inspector, the object KV table, save/load, byte counter and the view
-// toggles. Adapted from tools/worldtool/ui.js — the same document, with one
-// source kind instead of two.
+// toggles.
 import {
   state, commit, pushUndo, undo, onChange, emit, clearUndo,
   fileText, flatStamps, flatAabbs, flatObjects, decode, srcDims, srcName, stats,
@@ -17,7 +16,7 @@ import { dropArt, rectsOf } from './bake.js';
 const $ = id => document.getElementById(id);
 export const setStatus = msg => { $('status').textContent = msg; };
 
-// --- byte counter + stats (same shape as the worldtool's) ---
+// --- byte counter + stats ---
 async function updateBytes() {
   const text = fileText();
   let msg = `${new Blob([text]).size} B raw`;
@@ -30,8 +29,7 @@ async function updateBytes() {
   const s = stats();
   const baked = state.aabbs.filter(a => a.t).length;
   // Past ~150-200 baked boxes a runtime tilemap collider starts winning on
-  // bytes (see plans/worldtool-tilemap.md) — the warning is a nudge to
-  // measure, not a hard rule.
+  // bytes — the warning is a nudge to measure, not a hard rule.
   $('stats').textContent = `${s.stamps} stamps · ${s.aabbs} aabbs`
     + (state.tiles.size ? ` (${state.tiles.size} cells)` : '') + ` · ${s.objects} objects`
     + (baked > 200 ? ' ⚠ tile layer past 200 boxes — consider a runtime tilemap' : '');
@@ -237,8 +235,7 @@ function rebuildPalette() {
 
 // --- inspector ---
 // oninput edits live but skips the full render() (it would tear down the
-// input mid-keystroke, same rationale as the worldtool's inspector);
-// onchange closes the undo grouping.
+// input mid-keystroke); onchange closes the undo grouping.
 function numberField(label, get, set, attrs = {}) {
   return { label, get, set, attrs };
 }
@@ -535,7 +532,7 @@ $('sheet-select').onchange = async () => {
   await addSheet(name);
 };
 
-// --- thumbnail picker (adapted from the worldtool's openPicker) ---
+// --- thumbnail picker ---
 export async function openPicker(mode) { // 'load' | 'sheet'
   await refreshLists();
   const api = { load: '/api/stages', sheet: '/api/sheets' }[mode];

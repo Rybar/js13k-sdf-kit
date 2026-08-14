@@ -3,7 +3,7 @@
  * camera is looking, and turns or pans it when dragged.
  *
  * It is a CAMERA control, so it measures the hand rather than the canvas — the
- * same rate the orbit gesture and the noodletool use — while the pan handle in
+ * same rate the orbit gesture uses — while the pan handle in
  * the middle measures the canvas, because the model has to stay under the
  * pointer while you slide it. That is the same split the part drag makes, for
  * the same reason.

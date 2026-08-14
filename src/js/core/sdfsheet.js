@@ -12,7 +12,7 @@ import SDF from './sdf.js';
  * `src/js/models/`, the view overrides on top of the model's own default view,
  * and the size the sprite bakes at. A falsy entry is a TOMBSTONE: it renders
  * nothing and emits a zero rect, so a deleted sprite never shifts the id of
- * one after it (`plans/sdf-assets.md` M4).
+ * one after it.
  *
  * THE LAYOUT IS NOT DATA. Sprites are shelf-packed here, at boot, from the
  * sizes the sheet already carries — so a sheet file stores no x/y at all. That
@@ -28,7 +28,7 @@ import SDF from './sdf.js';
  *   the renderer to bake with. The game never passes this; the sdftool passes
  *   its GPU back end so that the packing, the order sprites finish in and the
  *   rect table stay THIS code rather than a second copy of it
- *   (tools/sdftool/glrender.js, plans/sdf-webgl.md).
+ *   (tools/sdftool/glrender.js).
  * @returns {{ step(ms?: number): void, done(): boolean, progress(): number,
  *   rects: Int16Array, canvas: HTMLCanvasElement }}
  */

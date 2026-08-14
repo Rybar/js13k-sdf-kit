@@ -56,9 +56,6 @@ function serveStatic(res, root, rel) {
   });
 }
 
-// Dependency names of a saved drawing, parsed from its generated import
-
-
 const validName = n => typeof n === 'string' && /^[a-zA-Z0-9_-]{1,32}$/.test(n);
 
 // List the .js basenames in a directory ([] if it doesn't exist).
@@ -78,14 +75,6 @@ function writeModule(res, dir, name, text) {
   fs.writeFileSync(file, text);
   return send(res, 200, JSON.stringify({ bytes: Buffer.byteLength(text) }), 'application/json');
 }
-
-// Human-readable, multi-line rendering of a flat drawing array — mirrors
-// tools/drawtool/state.js's printOp/prettyData (single source of truth for
-// the format; keep the two in sync) but duplicated here since this script
-// is plain CommonJS and can't import that browser ES module.
-const OP_LABEL = ['pixel', 'line', 'rect', 'ellipse', 'triangle', '', '', '', 'outlined rect', 'outlined ellipse'];
-const ARITY = [5, 7, 7, 7, 9, 0, 0, 0, 7, 7, 0, 0, 0, 0, 0, 2, 0];
-const BLEND_MODES = ['normal', 'additive', 'multiply'];
 
 // POST /api/save-model {name, parts, mats, view} — save an SDF model.
 //
@@ -165,7 +154,7 @@ function saveModel(res, { name, parts, mats, view = {} }) {
     wasHeader = false;
   }
   // March cost is linear in part count, so this is a bake-time guard and not a
-  // file-size one. See the measurements in plans/sdf-mirror-scatter.md.
+  // file-size one.
   if (expanded > MODEL_MAX_EXPANDED)
     return send(res, 400, `this model expands to ${expanded} parts; the cap is ${MODEL_MAX_EXPANDED}`);
   if (typeof view !== 'object' || view === null || Array.isArray(view))
@@ -236,7 +225,7 @@ function saveSheet(res, { name, sprites }) {
 // plus its timing and a dense table of numbers. A channel is
 // `[target, one value per frame]`; a NUMBER target is a flat index into the
 // model's parts, `part * 13 + column`, and a STRING target is a view dial. See
-// src/js/core/sdfanim.js and plans/sdf-anim.md.
+// src/js/core/sdfanim.js.
 //
 // What is refused is what would break the bake or the playback, and two rules
 // are particular to time rather than to shape:
@@ -378,7 +367,7 @@ async function saveClip(res, { name, model, view = {}, w, h, frames, fps, mode,
     + '/** The editor\'s copy: the groups and their pivots, which resolved into the\n'
     + ' * numbers above and are kept only so they can be grabbed again. A NAMED\n'
     + ' * export, so a game that imports the default only never pays for it —\n'
-    + ' * verified at 0 B (plans/sdf-anim.md section 13). */\n'
+    + ' * verified at 0 B. */\n'
     + `export const rig = {groups: [\n${groups.map(g =>
       `  {name: '${g.name}', pivot: [${g.pivot.map(num).join(', ')}], `
       + `parts: [${g.parts.join(', ')}]},`).join('\n')}\n]};\n`;

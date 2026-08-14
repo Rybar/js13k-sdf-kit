@@ -1,11 +1,8 @@
 // @ts-check
 /**
- * The same vertical slice as sdftest.js, with no indexed framebuffer: sprites
- * are baked into one offscreen canvas and drawn with `drawImage`.
- *
- * Boots through src/js/game.js. sdftest.js is the same slice through
- * RetroBuffer — same models, same eight facings, same bake-at-load — so the
- * only variable is whether the frame goes through an indexed buffer.
+ * The kit's default game, and a vertical slice of the whole stack: a palette,
+ * a sheet baked into one offscreen canvas, sprites drawn with `drawImage`, a
+ * packed font, a song and a sound effect. Boots through src/js/game.js.
  *
  * The sprite list is a SHEET FILE (src/js/sheets/props.js), authored in the
  * sdftool. Ids are its positions, so the constants below name the ids the
@@ -22,8 +19,8 @@ import song from '../sounds/song.js';
 // Numeric indices, never string keys: a key written as a runtime string and
 // read back as static property access gets renamed by the MINIFY build's
 // property mangler while the stored key does not, which reads as silent
-// undefineds in dist and works fine in dev (CLAUDE.md's rule; it silenced all
-// audio in the built demo once).
+// undefineds in dist and works fine in dev. It silenced all audio in a built
+// demo once.
 const TADA = 0, SONG = 1;
 
 let ctx, W, H, keys, baker, rects, sheet, bank, font;

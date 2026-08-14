@@ -1,5 +1,5 @@
-// Milestone 4 of plans/voxby-synth-v2.md: the v2 data model in
-// tools/soundbox/engine2.js. Pure Node -- no browser, no tools server.
+// The voxby v2 data model, in tools/soundbox/engine2.js.
+// Pure Node -- no browser, no tools server.
 //
 // The model is proven before any panel is wired to it, the same way the player
 // was proven before the model. The strongest check here is the last one: a

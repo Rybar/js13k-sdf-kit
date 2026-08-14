@@ -3,8 +3,8 @@
  * palette, and the portability contract.
  *
  * Pure Node, no browser and no server: the runtime has no DOM dependency and
- * proving that is half the point. If this file ever needs Chrome, the contract in
- * plans/sdf-assets.md section 6 has been broken.
+ * proving that is half the point. If this file ever needs Chrome, that
+ * contract has been broken.
  *
  * The assertion that matters most is that a render split across many small
  * budgets is identical to one done in a single call. Everything downstream —
@@ -482,8 +482,8 @@ const flatSet = expand(still2);
 check('every spread at zero gives identical instances',
   [1, 2, 3, 4, 5].every(k => inst(flatSet, k).join() === tmpl.join()));
 
-// A negative count is the ellipsoid distribution — the drawtool's own
-// convention (op 5), because a big count in a box reads as a filled rectangle.
+// A negative count is the ellipsoid distribution, because a big count in a box
+// reads as a filled rectangle.
 const ballSet = expand([SCA, 4242, -40, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0,
   0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.05, 0, 0]);
 let out = 0;
@@ -495,7 +495,7 @@ check(`a negative count keeps every instance inside the ellipsoid (${out} outsid
   rows(ballSet) === 40 && !out);
 
 // smat picks from smat + 1 materials starting at the template's own, which is
-// the drawtool's c1+n idea and the reason random rotation shares one slot.
+// the reason random rotation shares one slot.
 const painted2 = expand([SCA, 55, 30, 0.4, 0.4, 0.4, 0, 0, 0, 0, 0, 0, 2,
   0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.05, 0, 1]);
 const used = new Set();

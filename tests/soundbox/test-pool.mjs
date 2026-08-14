@@ -1,4 +1,4 @@
-// The instrument pool UI (Milestone 7 of plans/voxby-synth-v2.md).
+// The instrument pool UI.
 //
 // v2 gives a song a pool of voices instead of one instrument per channel, so
 // the panel has two selectors that answer different questions: Channel picks

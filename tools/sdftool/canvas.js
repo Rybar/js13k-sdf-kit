@@ -42,7 +42,6 @@ const TAU = Math.PI * 2;
  * 48 is the largest size that still finishes inside ONE 8 ms slice on the
  * models in this repo. Measured, per whole frame: the crate 2.6 ms, the
  * creature 4.0 ms — against 39.8 ms for the creature at 160 and 96.1 ms at 240.
- * See plans/sdf-preview-draft.md for the table.
  */
 const DRAFT = 48;
 
@@ -106,7 +105,7 @@ let cv, ctx, host;
 
 /**
  * THE PREVIEW RUNS ON TWO RULES, and everything in this section follows from
- * them (plans/sdf-preview-draft.md):
+ * them:
  *
  *   1. WHILE CHANGES ARE STILL ARRIVING, render a draft.
  *   2. NEVER PAINT A PARTIAL FRAME WHEN A FINISHED ONE EXISTS.
@@ -158,9 +157,8 @@ let ov, octx;
 export let viewport = null;
 
 export function setup(canvasEl, overlayEl, hostEl) {
-  // The generated palette, because that is what the new stack ships
-  // (plans/sdf-assets.md section 4a). A model authored against it is a model
-  // the game reproduces exactly.
+  // The generated palette, because that is what the game ships. A model
+  // authored against it is a model the game reproduces exactly.
   view.pal = genPalette();
   cv = canvasEl;
   ctx = cv.getContext('2d');
@@ -1007,9 +1005,9 @@ function initOrbit() {
     // canvas is displayed several times its own resolution.
     //
     // Orbiting is a camera control, so it measures the HAND: a full turn per
-    // 400 px of screen travel, the same rate the noodletool's orbit uses, so
-    // the two editors feel alike. Scaling it by the display zoom made it three
-    // times too slow at 160 in a 480 box.
+    // 400 px of screen travel, the same rate every orbit gesture here uses.
+    // Scaling it by the display zoom made it three times too slow at 160 in a
+    // 480 box.
     //
     // Dragging a part is direct manipulation, so it measures the CANVAS: the
     // part has to stay under the pointer, which means converting screen
@@ -1017,8 +1015,8 @@ function initOrbit() {
     const rect = cv.getBoundingClientRect();
     const hx = e.clientX - from.x, hy = e.clientY - from.y;
     if (mode === 'orbit') {
-      // BOTH AXES PUSH THE NEAR FACE, the same rule the noodletool's orbit
-      // states: you have hold of the side of the model facing you, and it goes
+      // BOTH AXES PUSH THE NEAR FACE: you have hold of the side of the model
+      // facing you, and it goes
       // where your hand goes. Measured against the projection, not guessed —
       // in sdf.js's basis a positive yaw carries the far side left and a
       // positive pitch carries it UP, so rightward is +yaw and downward is

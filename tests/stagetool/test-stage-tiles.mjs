@@ -4,11 +4,9 @@
 // what this suite really pins is that a painted grid becomes the same
 // ordinary stride-5 AABBs a hand-drawn box would.
 //
-// The code under test is a copy of the worldtool's (tools/stagetool/tiles.js,
-// and bakeTiles/absorbBoxes in its state.js). It is tested again here because
-// it is a SEPARATE copy: an edit to one tool's version must not be assumed to
-// hold for the other's. meshCells runs in the page rather than in Node,
-// because this tool's state module reaches the browser's palette generator.
+// The code under test is tools/stagetool/tiles.js, and bakeTiles/absorbBoxes
+// in its state.js. meshCells runs in the page rather than in Node, because
+// this tool's state module reaches the browser's palette generator.
 import { readFileSync, unlinkSync } from 'node:fs';
 import { launch } from '../cdp.mjs';
 import { BASE, ROOT, sleep } from '../helpers.mjs';

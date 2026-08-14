@@ -3,10 +3,9 @@
  *
  * A model is a short list of primitives combined with smooth union and
  * subtraction. Rendering marches a ray per pixel until the field goes small,
- * then shades from the gradient. See plans/sdf-assets.md for why this rather
- * than a rasteriser; the short version is that ambient occlusion is four extra
- * field evaluations here and is the single biggest reason a render reads as
- * pre-rendered.
+ * then shades from the gradient. Why this rather than a rasteriser: ambient
+ * occlusion is four extra field evaluations here, and it is the single biggest
+ * reason a render reads as pre-rendered.
  *
  *
  * ORTHOGRAPHIC on purpose. Pre-rendered sprite art is orthographic, which is
@@ -43,8 +42,8 @@ const TAU = Math.PI * 2;
  *           join. For a PAINT part it is the distance its colour reaches.
  *   mat     index into the materials array of [r, g, b], 0..1
  *
- * Flat and numeric for the reason every format in this repo is (CLAUDE.md's
- * data-representation rule): it packs, it compresses, and needs no decoder.
+ * Flat and numeric for the reason every format in this repo is: it packs, it
+ * compresses, and it needs no decoder.
  *
  * Order matters — parts blend against the accumulated field, not pairwise — so
  * a part's id is its row index and the tool owns it.
@@ -447,8 +446,8 @@ export function bound(m) {
  *
  *   seed    1..2147483646. Rerolling it changes the arrangement and nothing else
  *   count   how many instances. The SIGN picks the distribution: + a box,
- *           − an ellipsoid, which is the drawtool's own convention (op 5) and
- *           reads as an organic clump rather than a filled rectangle
+ *           − an ellipsoid, which reads as an organic clump rather than a
+ *           filled rectangle
  *   sx sy sz   position spread about the template's centre, half-extents
  *   srot    rotation spread in turns, rolled independently on all three axes.
  *           One number for three, because random rotation is one decision and
@@ -630,8 +629,7 @@ export default class SDF {
     this.px = 0;
     this.outlined = 0;
 
-    // Camera basis. Yaw then pitch, in turns, so the numbers read the way the
-    // noodletool's orbit writes them.
+    // Camera basis. Yaw then pitch, in turns.
     const cy = Math.cos((o.yaw ?? 0) * TAU), sy = Math.sin((o.yaw ?? 0) * TAU);
     const cp = Math.cos((o.pitch ?? 0) * TAU), sp = Math.sin((o.pitch ?? 0) * TAU);
     this.f = [sy * cp, -sp, cy * cp];         // forward: the way rays travel

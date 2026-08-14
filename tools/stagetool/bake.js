@@ -4,9 +4,9 @@
 // raymarching — the thing every other editor here does in a frame. Two
 // consequences shape this module:
 //
-//   - CACHE BY NAME. The worldtool could rebake an atlas page on every zoom
-//     step because a bake was a drawShape. This one must not, so the baked
-//     canvas outlives the viewport, the camera and the document.
+//   - CACHE BY NAME. An editor whose bake is a blit can rebake on every zoom
+//     step. This one must not, so the baked canvas outlives the viewport, the
+//     camera and the document.
 //   - THE RECT TABLE IS READY IMMEDIATELY. sheetBaker packs in its
 //     constructor, so sizes, hit-testing and the stamp list all work while
 //     the pixels are still arriving. Nothing waits on a bake.

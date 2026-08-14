@@ -5,8 +5,7 @@
  * sheet and a saved clip against this list, and it imports it rather than
  * keeping a copy — a duplicated list works until one of them gains a dial. The
  * server is CommonJS, so importing a bare `.js` from it makes Node reparse the
- * file and warn on every boot; `.mjs` states the module type outright. Same
- * shape as tools/dyntool/slots.mjs, and for the same reason.
+ * file and warn on every boot; `.mjs` states the module type outright.
  *
  * `sheet.js` re-exports all three, so nothing in the browser has to know this
  * file exists.

@@ -16,7 +16,7 @@ export async function launch(url, opts = {}) {
   // profile on disk. Once the soundbox started autosaving songs to
   // localStorage, a colliding profile booted the editor into a previous run's
   // work instead of the demo song, which read as a flaky suite.
-  const profile = mkdtempSync(join(tmpdir(), 'drawtool-cdp-'));
+  const profile = mkdtempSync(join(tmpdir(), 'js13k-cdp-'));
   const chrome = spawn(process.env.CHROME || 'google-chrome', [
     '--headless=new', `--remote-debugging-port=${port}`,
     '--no-first-run', '--no-default-browser-check',
@@ -31,7 +31,7 @@ export async function launch(url, opts = {}) {
     // eight launches each: default 7/8, this 8/8.
     //
     // SwiftShader is NOT the renderer any user has, which is why that suite
-    // asserts a tolerance rather than a pixel hash. See plans/sdf-webgl.md.
+    // asserts a tolerance rather than a pixel hash.
     '--enable-unsafe-swiftshader', '--use-gl=angle', '--use-angle=swiftshader',
     '--user-data-dir=' + profile,
     `--window-size=${opts.window || '1400,900'}`, url,

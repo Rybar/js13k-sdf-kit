@@ -2,9 +2,9 @@
  * palette.js — 256 colours, 32 ramps of 8, generated from 192 hex digits.
  * approximating Duel palette  https://lospec.com/palette-list/duel
  *
- * WHY THIS EXISTS. `src/img/palette.webp` costs 1,764 B in the zip: it is
- * base64 of an already-compressed image, so it is incompressible, and that is
- * 13% of the whole budget
+ * WHY THIS EXISTS. Shipping the palette as an image costs 1,764 B in the zip:
+ * base64 of an already-compressed file is incompressible, and that is 13% of
+ * the whole budget. This module replaces it for 361 B.
 
 /**
  * The dark and light end of all 32 ramps, sampled from src/assets/palette.png:

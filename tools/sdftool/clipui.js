@@ -22,7 +22,7 @@
  * renderer makes one picture at a time and could never keep up, and the baked
  * pixels are what the game will draw anyway.
  *
- * The draft rules carry over (plans/sdf-preview-draft.md). Rule 1 — a coarse
+ * The draft rules carry over. Rule 1 — a coarse
  * picture while changes arrive — is the model canvas's own and applies to the
  * pose without a line here. Rule 2 — never show a half-finished picture when a
  * finished one exists — is `held` below, as in the sheet tab.
@@ -111,7 +111,7 @@ export function rebakeFrame(f) {
   drawStrip();
 }
 
-/** Test hooks, the `window.drawtool` convention (tests/README.md). */
+/** Test hooks, the `window.sdftool` convention (tests/README.md). */
 export const rects = () => (baker ? [...baker.rects] : []);
 export const baked = () => !!baker && baker.done();
 
@@ -143,8 +143,7 @@ export function tick(budget = 8) {
   return busy;
 }
 
-/** The next frame, by mode. `mode` is core/Animation.js's numbering: 0 loop,
- * 1 pingpong, 2 once. */
+/** The next frame, by mode: 0 loop, 1 pingpong, 2 once. */
 let pingDir = 1;
 function advance() {
   const n = clip.frames;

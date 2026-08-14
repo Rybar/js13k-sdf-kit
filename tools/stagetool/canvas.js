@@ -4,11 +4,10 @@
 // overlays on top of that — never instead of it, so what you see can't drift
 // from what the game draws.
 //
-// Adapted from tools/worldtool/canvas.js, with the RetroBuffer replaced by a
-// plain offscreen canvas at world resolution that the display scales up.
-// There is no buffer to reallocate, so a zoom change is a resize, not a
-// rebuild — and no page to rebake, because a sheet's bake is cached by name
-// (bake.js) and outlives every viewport change.
+// The viewport is a plain offscreen canvas at world resolution that the
+// display scales up. There is no buffer to reallocate, so a zoom change is a
+// resize, not a rebuild — and nothing to rebake, because a sheet's bake is
+// cached by name (bake.js) and outlives every viewport change.
 import { drawStage } from '/src/js/core/stage.js';
 import {
   state, SCREEN_W, SCREEN_H, encode, objectStage, srcDims, emit,

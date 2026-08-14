@@ -34,7 +34,7 @@ export default [creature, { yaw: 0.25, scale: 1.0645, vx: 0 }, 23, 40, 6, 10, 0,
 
 /**
  * The editor's copy: a NAMED export, so a game that imports the default only
- * never pays for it. Verified at 0 B (plans/sdf-anim.md section 13).
+ * never pays for it. Verified at 0 B.
  *
  * EACH PIVOT SITS ON ITS OWN LIMB'S CENTRE, which is what makes the channels
  * above five rows instead of twenty-four. A pivot at the shoulder or the hip is
