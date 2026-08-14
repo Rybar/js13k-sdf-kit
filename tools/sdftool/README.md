@@ -5,11 +5,6 @@ at run time with ambient occlusion and lands on the palette. Dev-only: nothing
 under `tools/` ships. The game imports `src/js/core/sdf.js` plus the model
 files in `src/js/models/`.
 
-The point is asset cost. A crate is **30 numbers**, a creature is 80, and an
-eight-direction facing set is one model rendered at eight angles. Why this
-rather than a rasteriser: ambient occlusion is four extra field evaluations
-here, and it is the single biggest reason a render reads as pre-rendered.
-
 ## Run
 
 ```
