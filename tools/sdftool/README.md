@@ -79,11 +79,7 @@ matrices are built once per render rather than per sample.
 ## Editing
 
 Every panel section carries its own **? what does this do**, folded away by
-default and remembered per section. The hints had grown until they pushed the
-part list and the **add part…** menu off the bottom of the pane — a panel that
-documented controls you could no longer reach. `tests/sdftool/test-tool.mjs`
-asserts the menu is on screen at boot, so it stays that way.
-
+default
 ### The widget
 
 The selected part carries a 3D widget. **w / e / r** switch it between move,
