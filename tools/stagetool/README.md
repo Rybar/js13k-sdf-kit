@@ -2,7 +2,7 @@
 
 Interactive editor for one continuous, unbounded world: independently
 parallaxed sprite stamps, box AABB collision, and KV-tagged objects — drawn
-with `drawImage` from SDF sheets, with no indexed framebuffer anywhere.
+with `drawImage` from SDF sheets.
 Dev-only: nothing under `tools/` ships. The game imports
 `src/js/core/stage.js` (`stageBaker` + `drawStage` + `hitStage` +
 `eachObject`/`kvOf`, tree-shaken away entirely when unused) plus the stage
@@ -11,7 +11,7 @@ data files in `src/js/stages/`.
 ## What a stage holds
 
 Stamps are stride 7 and sorted by depth, AABBs are stride 5 with exclusive
-maxima, and objects are KV-tagged points. Every visual source is an SDF sheet.
+maxima, and objects are KV-tagged points. Every visual source is from an SDF sheet.
 There is no page budget and no source cap, so load as many sheets as you like,
 and a backdrop is just a big sprite.
 
