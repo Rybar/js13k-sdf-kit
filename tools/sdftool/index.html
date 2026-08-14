@@ -7,6 +7,10 @@
   /* Baseline adapted from the sibling editors in this repo */
   :root { color-scheme: dark; }
   * { box-sizing: border-box; }
+  /* A `hidden` element must actually be hidden. Every class rule below that
+     sets `display` beats the UA sheet's own `[hidden] { display: none }`, so
+     the anim tab's transport row sat under the model tab's picture. */
+  [hidden] { display: none !important; }
   body { margin: 0; display: flex; height: 100vh; font: 13px/1.4 system-ui, sans-serif;
          background: #1a1c20; color: #cfd3da; }
   #left { width: 180px; flex-shrink: 0; padding: 10px; display: flex; flex-direction: column;

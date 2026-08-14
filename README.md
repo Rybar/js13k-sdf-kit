@@ -147,6 +147,7 @@ Other asset commands:
 
 ```
 npm run sdf-shots               # render every model to .artifacts/sdf/
+npm run tool-shots              # regenerate the editors' README figures
 npm run convert-song -- old.js  # sonant/sonant-x audio -> a SoundBox song
 ```
 

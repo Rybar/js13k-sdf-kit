@@ -5,6 +5,12 @@ at run time with ambient occlusion and lands on the palette. Dev-only: nothing
 under `tools/` ships. The game imports `src/js/core/sdf.js` plus the model
 files in `src/js/models/`.
 
+![The sdftool's model tab: the file list and view dials on the left, the raymarched preview in the middle, the part list and inspector on the right](shots/overview.png)
+
+*The model tab. Left: the model, its view dials and its materials. Middle: the
+preview, at the real palette, with the selected part's gizmo on it. Right: the
+part list — order is the shape — and the inspector for one row.*
+
 ## Run
 
 ```
@@ -12,7 +18,12 @@ npm run tools        # one server for every editor; landing page at /
                      #   sdftool: http://localhost:8787/sdf
 npm test -- sdftool  # 25 suites (10 pure Node, 15 headless Chrome)
 npm run sdf-shots    # render every model in src/js/models/ to .artifacts/sdf/
+npm run tool-shots sdf  # regenerate this file's figures (shots/*.png)
 ```
+
+Every figure below is driven out of the real editor in headless Chrome by
+`scripts/tool-shots.mjs`, on the models this repo ships. Re-run it when the UI
+moves.
 
 ## Concepts
 
@@ -94,6 +105,13 @@ edited (`a b c`) are in that frame too.
 - An arm pointing at the camera has no length to drag along, so it is hidden
   rather than left to divide by nearly nothing.
 
+![The move gizmo on a capsule: three coloured arms and a white centre dot](shots/widget-move.png)
+![The same capsule in shape mode: a dashed cage, a blue round handle, and the two end rings](shots/widget-shape.png)
+
+*Move (`w`) and shape (`r`) on the same part. Shape draws the **cage** — the
+box the primitive actually fills — with the round handle on its corner and, on
+a capsule, a ring on each joint.*
+
 ### Symmetry
 
 **mirror x** on a part folds the sample across `x = 0` before the part is
@@ -121,6 +139,12 @@ reason symmetry is domain math here rather than a duplicated row.
 - It composes with everything: a mirrored **cut** bites both sides, a mirrored
   **paint** tints both sides, and a mirrored **scatter template** is a
   symmetric mass.
+
+![A mirrored capsule with the dashed mirror plane through the model, and `mirror x` ticked in the inspector](shots/mirror.png)
+
+*One row, two arms. The dashed square is where `x = 0` cuts the model's own
+bounds — edge-on it collapses to a line, which is how you know you are looking
+down the axis of symmetry.*
 
 #### bake mirror
 
@@ -189,6 +213,12 @@ numbers**, not 520.
 - **The seed makes the mass stable across a facing set.** Eight facings are
   eight renders of one model, so they all expand to the same instances — the
   rubble does not reshuffle as the sprite turns.
+![A rock model whose scatter header expands to 42 boxes, with the spread box drawn as a wireframe](shots/scatter.png)
+
+*`mossyrock01`: three authored rows, forty-three marched parts. The part list
+shows the header and the `└` template it copies; the wireframe is the header's
+spread, and the status line reads `3 → 43 parts`.*
+
 - **The cost is time, not bytes.** March cost is linear in part count: measured
   at 96×96, this renderer does about **1.6 ms per extra part**, so a
   40-instance scatter adds roughly 64 ms per sprite and half a second to an
@@ -253,6 +283,11 @@ per pixel, which is what lets the renderer afford a second one.
   them renders the same pixels it always did.
 - **It follows the key until you drag it.** The first drag writes `l2x/l2y/l2z`
   and it stops following; **relink** deletes them and it follows again.
+![The preview with both light suns shown, joined by a line through the model](shots/lights.png)
+
+*`lights` (or `l`) puts a sun on each light. The dim one is behind the model —
+which is how you see that you have made a rim.*
+
 - **wrap** is what makes one dial cover three jobs. `0` is lambert — a key, or a
   rim when it is aimed away from the camera. `1` is `0.5 + 0.5 n·l`, the fill.
   So there is no light *type* to store.
@@ -482,6 +517,12 @@ export default [
 ];
 ```
 
+![The sheet tab: eleven packed sprites in the middle, the sprite list and per-sprite dials on the right](shots/sheet.png)
+
+*The sheet tab, on `props.js`. Eight facings of one model, then three props.
+The right panel edits one slot's overrides; a dim number is inherited from the
+model's own view.*
+
 - A row is `[model, view, w, h]`. The view holds only the dials this sprite
   **overrides**; everything else comes from the model's own view. So an
   eight-facing character is eight rows carrying one number each, over one
@@ -521,9 +562,13 @@ whatever is in it.
 - **fit all** crops every sprite independently. Right for a page of props,
   wrong for a facing set.
 
-Fitting the eleven sprites in `src/js/sheets/props.js` takes them from 15,872
-pixels to 11,984 — **24.5% less sheet and 24.5% less bake** — and the eight
-facings come out between 24 and 37 pixels wide as the creature turns.
+![The same sheet packed from square frames, with visible empty margins](shots/sheet-square.png)
+![The sheet after `fit all`, each sprite cropped to its art and the packing smaller](shots/sheet-fit.png)
+
+*Before and after `fit all`, at the same zoom. Fitting the eleven sprites in
+`src/js/sheets/props.js` takes them from 15,872 pixels to 11,984 — **24.5% less
+sheet and 24.5% less bake** — and the eight facings come out between 24 and 37
+pixels wide as the creature turns.*
 
 The bounds are analytic, not measured: each primitive's support function,
 rotated and projected, rather than a render scanned for ink. That makes it
@@ -572,6 +617,11 @@ export const rig = {groups: [
 ]};
 ```
 
+![The anim tab: the posed frame in the preview, the transport and filmstrip below it, the channel list on the right](shots/anim.png)
+
+*The anim tab, on `boxwiggle`. The strip under the picture is the frame cache,
+and it is the shipped bake — `clipSheet` fed to `sheetBaker`.*
+
 - `[model, view, w, h]` is the sheet-row prefix, unchanged, so `fit`, the view
   merge and the bake all mean what they already mean.
 - `frames` is the sprite count. `fps` and `mode` are for the game to read
@@ -609,6 +659,12 @@ part and every number that moved becomes a channel. There is no record button.
   dot marks a frame a channel moves at.
 - **Space** plays and pauses; **,** and **.** step a frame. Playback shows the
   baked frames, because the preview renderer makes one picture at a time.
+![A six-frame filmstrip of a walk, the third cell selected, a blue dot under each frame](shots/filmstrip.png)
+
+*The walk clip's strip. A dot marks a frame a channel moves at — a clip whose
+middle is flat is a clip with a hole in it, and the dots show that without
+scrubbing.*
+
 - **Onion skin** — `off / prev / prev+next` — draws the neighbouring frames
   under the pose, aligned to the pixel.
 - Scrubbing a channel's number re-bakes **only that frame**.
@@ -630,6 +686,11 @@ The group is the **editor's**. It resolves into ordinary part numbers the
 moment you turn it, so the format gains no transform hierarchy, `prepRot` gains
 no matrix chain, and the game pays nothing. The pivot is kept in `rig` only so
 you can grab it again. What it cannot do is bend or squash a part.
+
+![The Frame and Rig panels: five animated channels, four named groups, and the selected group's pivot and membership](shots/rig.png)
+
+*The walk clip's channels and rig. Five channels carry the whole animation;
+each group is a name, a pivot and the parts that swing from it.*
 
 The orange square on the picture is the pivot: **turn** gives it rings in
 **world** axes, **place** gives it arms, and moving a pivot moves no part.

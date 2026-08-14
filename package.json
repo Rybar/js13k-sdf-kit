@@ -19,6 +19,7 @@
     "tools": "node tools/server.js",
     "convert-song": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/convert-song.mjs",
     "help-shots": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/help-shots.mjs",
+    "tool-shots": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/tool-shots.mjs",
     "sdf-shots": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON tools/sdftool/shots.mjs",
     "test": "node tests/run.mjs",
     "test:dist": "node tests/smoke-dist.mjs"

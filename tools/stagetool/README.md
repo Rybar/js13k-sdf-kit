@@ -8,6 +8,12 @@ Dev-only: nothing under `tools/` ships. The game imports
 `eachObject`/`kvOf`, tree-shaken away entirely when unused) plus the stage
 data files in `src/js/stages/`.
 
+![The stagetool: tools and view filters on the left, the parallaxed world in the middle, sheets, sprites and stamps on the right](shots/overview.png)
+
+*The editor on `src/js/stages/test.js`. The dashed rectangle is the camera pane
+— the 480x270 the game shows — and the crates above it are on a 0.35 parallax
+plane, which is why they sit where no gameplay-plane stamp could.*
+
 ## What a stage holds
 
 Stamps are stride 7 and sorted by depth, AABBs are stride 5 with exclusive
@@ -21,7 +27,12 @@ and a backdrop is just a big sprite.
 npm run tools          # one server for every editor; landing page at /
                        #   stagetool: http://localhost:8787/stage
 npm test -- stagetool  # four suites (runtime, editor, canvas host, tiles)
+npm run tool-shots stage   # regenerate this file's figures (shots/*.png)
 ```
+
+The figures here are driven out of the real editor in headless Chrome by
+`scripts/tool-shots.mjs`, on `src/js/stages/test.js`. Re-run it when the UI
+moves.
 
 ## Concepts
 
@@ -71,6 +82,11 @@ npm test -- stagetool  # four suites (runtime, editor, canvas host, tiles)
   cut from the baked canvas. Clicking one arms the **stamp tool** with it (or,
   right after "sprite…" in the object panel, assigns it to the selected object
   instead).
+
+  ![The right column: the sheet list, the sprite palette of eleven thumbnails, and the stamp list](shots/panels.png)
+
+  *The thumbnails are cut from the real bake, so they fill in as the marching
+  lands. The stamp list under them is every placed sprite, in placement order.*
 - **Stamp tool**: click to place the armed sprite; stays armed for repeated
   placement. **Rate/depth/flip persist across placements** (so a run of
   far-background pieces keeps its parallax without re-entering it) — edit them
@@ -94,6 +110,12 @@ npm test -- stagetool  # four suites (runtime, editor, canvas host, tiles)
   compensate, keeping the stamp in the same place on screen at the current
   camera. **Ctrl/Cmd+C / Ctrl/Cmd+V** copy and paste (each repeated paste
   offsets a little further, so pastes cascade instead of stacking).
+
+  ![A selected stamp outlined on the canvas, its row highlighted in the stamp list, and its x, y, rate, depth and fx in the inspector](shots/select.png)
+
+  *A selected stamp is outlined where it is DRAWN, not where it is stored: two
+  stamps at one world position but different rates are in two places on screen,
+  so hit-testing uses the screen.*
 - **Stamp list** (right panel): every placed stamp, in placement order —
   click selects, **Shift** range-selects, **Ctrl/Cmd** toggles. Each row's
   🔓/🔒 **locks** the stamp: a locked stamp can't be picked up by a click or
@@ -111,8 +133,18 @@ npm test -- stagetool  # four suites (runtime, editor, canvas host, tiles)
   persist per stage in localStorage, and a stage that has used the layer
   before auto-absorbs on load. Meshed AABBs measured smaller than a runtime
   tilemap, which is why the grid never reaches the file.
+
+  ![The tile grid over the world, a painted green run along the ground, and the panel reading 400 cells to 1 box](shots/tiles.png)
+
+  *400 painted cells, one baked AABB. The grid is editor-only; what the file
+  gets is the box.*
 - **Object tool**: click to place a marker; the panel gives it a sprite
   ("sprite…" then a palette click; "clear" reverts to a marker) and a KV table.
+
+  ![The selection panel for an object: position, its sprite, and a key/value row reading pickup 1](shots/object.png)
+
+  *`pickup: 1` means whatever the game decides it means. The tool has no
+  opinion, which is why the game defines every key.*
 - **View**: pan with space/middle-drag or arrow keys, wheel-zoom anchored on
   the cursor (0.5–4×), optional placement snap. The dotted **camera pane** (the
   480×270 rect the game actually shows) sits centered in the editing canvas
@@ -122,6 +154,11 @@ npm test -- stagetool  # four suites (runtime, editor, canvas host, tiles)
   **"gameplay plane only"** toggle exist because a parallaxed world is hard to
   look at all at once. **Tab** hides the panels and crops to exactly one screen
   at the camera with the real rates and no overlays.
+
+  ![The same world with d1 set to 50: the far pieces stay lit and the gameplay-plane crates go dark](shots/depth.png)
+
+  *The depth window at `[0, 50)`. The gameplay-plane stamps sit at depth 100, so
+  they dim; the parallax pieces at depth 10 stay lit.*
 - **The canvas renders through the real runtime**: `drawStage` does the culled,
   parallaxed `drawImage` calls into a viewport canvas at world resolution, the
   display scales that up with smoothing off, and the editor's overlays go on
