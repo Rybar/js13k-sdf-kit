@@ -557,6 +557,12 @@ async function refreshFiles() {
         await loadClip(n);
         await loadModel(clip.model);
         el.name.value = clip.name;
+        // The new clip's model, the same way enter() and the model picker take
+        // it. `pose()` only writes parts, so without this the preview draws the
+        // new shape in the PREVIOUS model's colours while the filmstrip — the
+        // real bake — shows the right ones.
+        state.name = clip.model;
+        state.mats = modelOf()[1].map(x => [...x]);
         pose();
         canvas.restart();
         render();

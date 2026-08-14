@@ -114,14 +114,12 @@ async function sdfShots() {
     await shot('sheet-fit.png', '#sheetstage');
 
     // --- the anim tab: one model posed over time ---
-    // BOXWIGGLE FOR THE WHOLE-WINDOW FIGURE, not hero. The pose preview is
-    // square whatever the clip's frame is, so a clip that has been through
-    // `fit clip` — hero is 23x40 — renders with its top and bottom outside the
-    // preview. That is the tool's own quirk and not something a first figure
-    // of the tab should be teaching.
+    // A SQUARE CLIP FOR THE WHOLE-WINDOW FIGURE. The pose preview is square
+    // whatever the clip's frame is, so a clip fitted to a tall frame — hero is
+    // 23x40 — renders with its top and bottom outside the preview.
     await b.evaluate(`sdftool.setMode('anim')`);
     await sleep(400);
-    await loadFile(b, '#afiles', 'boxwiggle');
+    await loadFile(b, '#afiles', 'pegacorn-fly');
     await waitFor(b, 'sdftool.clipui.baked()', 'the clip to bake');
     // A frame off the extremes: frame 0 is the rest pose, and a figure of an
     // animation should not look like a static one.
